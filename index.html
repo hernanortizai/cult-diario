@@ -3,110 +3,115 @@
 <style>
 :root{--bg:#0e0f11;--card:#17191d;--line:#262a30;--tx:#e8e8e6;--mut:#8b9098;--ac:#7fb4a3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,sans-serif}
-.wrap{max-width:1200px;margin:0 auto;padding:32px 24px 64px}
+.wrap{max-width:1300px;margin:0 auto;padding:32px 24px 64px}
 h1{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin:0 0 4px;font-weight:600}
-.date{color:var(--mut);margin-bottom:28px}
-h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:44px 0 16px;font-weight:600}
+.date{color:var(--mut);margin-bottom:24px}
+h2.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:44px 0 16px;font-weight:600}
 a{color:inherit;text-decoration:none}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:340px}
-.hero .img{background:#222 center/cover no-repeat;min-height:300px}
-.hero .body{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.tag{font-size:12px;color:var(--ac);letter-spacing:.1em;text-transform:uppercase}
-.hero h3{font-size:28px;line-height:1.2;margin:0}.hero p{color:var(--mut);margin:0}
-.btn{display:inline-block;margin-top:8px;padding:10px 16px;border:1px solid var(--ac);color:var(--ac);border-radius:8px;width:fit-content;font-size:14px}
-.btn:hover{background:var(--ac);color:#111}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
-.card:hover{border-color:var(--ac);transform:translateY(-2px)}
-.card .im{height:160px;background:#222 center/cover no-repeat}
-.card .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
-.card .t b{font-weight:600;line-height:1.3}.card .t span{font-size:12px;color:var(--mut)}
-.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-.box h3{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-.box b{display:block;font-size:26px;line-height:1.2;margin-bottom:8px}.box p{color:var(--mut);margin:0 0 14px}
-.links a{display:inline-block;margin:0 8px 8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-.links a:hover{border-color:var(--ac);color:var(--ac)}
-label.ck{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-label.ck:last-child{border:0}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+.tile{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+.tile .bg{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .5s;opacity:0}
+.tile .bg.on{opacity:1}
+.tile:hover .bg{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.12) 65%)}
+.tile .in{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;z-index:2}
+.tile .ar{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.8}
+.tile h3{margin:4px 0 0;font-size:19px;line-height:1.2;color:#fff}
+.tile .ex{display:none;margin:8px 0 0;font-size:14px;color:#ddd;line-height:1.45}
+.tile.big{grid-column:span 2;grid-row:span 2}.tile.big h3{font-size:34px}.tile.big .ex{display:block}
+.tile.wide{grid-column:span 2}.tile.wide .ex{display:block;font-size:13px;max-height:2.9em;overflow:hidden}
+.tile.big .ar::before{content:"Tema principal · "}
+.goal{display:flex;gap:24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-top:16px;align-items:center}
+.goal b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+label.ck{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:15px}
 input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
+.links a,.chip{display:inline-block;margin:0 8px 8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer;background:none;color:var(--tx)}
+.links a:hover,.chip:hover{border-color:var(--ac);color:var(--ac)}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
-details.box{padding:14px 18px}
-details.box.hoy{border-color:var(--ac)}
+details.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 details summary{cursor:pointer;font-weight:600;list-style:none}
 details summary::-webkit-details-marker{display:none}
 details .links{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.card:hover{border-color:var(--ac);transform:translateY(-2px)}
+.card .im{height:150px;background:#222 center/cover no-repeat}
+.card .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.card .t b{font-weight:600;line-height:1.3}.card .t span{font-size:12px;color:var(--mut)}
 .src{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .src button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 12px;border-radius:20px;cursor:pointer;font-size:13px}
 .src button.on{border-color:var(--ac);color:var(--ac)}
 .msg{color:var(--mut);padding:20px;border:1px dashed var(--line);border-radius:10px}
-@media(max-width:800px){.hero,.two{grid-template-columns:1fr}}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.ov.on{display:flex}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.pn .x{position:absolute;top:10px;right:12px;z-index:3;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.pimg{height:260px;background:#222 center/cover no-repeat}
+.pb{padding:22px 26px 26px}
+.pb .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.pb h2{margin:6px 0 12px;font-size:30px;line-height:1.15}
+.pb p{color:#c9c9c6;margin:0 0 18px}
+.pb h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:900px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}.tile.big h3{font-size:26px}}
 </style></head><body><div class="wrap">
 <h1>Cultura hoy</h1><div class="date" id="date"></div>
-<div id="hero"></div>
-<h2>Tema del d&iacute;a</h2>
-<div class="two">
-<div class="box"><h3 id="area"></h3><b id="sub"></b><p>Un tema por d&iacute;a, de un &aacute;rea distinta. Diez minutos alcanzan para tener una idea clara.</p><div class="links" id="subLinks"></div></div>
-<div class="box"><h3>Mi meta de hoy</h3>
-<label class="ck"><input type="checkbox" data-k="leer"> Leer sobre el tema del d&iacute;a</label>
+<div class="mosaic" id="mosaic"></div>
+<div class="goal"><b>Mi meta de hoy</b>
+<label class="ck"><input type="checkbox" data-k="leer"> Leer un tema a fondo</label>
 <label class="ck"><input type="checkbox" data-k="ver"> Ver un video o documental</label>
-<label class="ck"><input type="checkbox" data-k="anotar"> Anotar una idea con mis palabras</label></div></div>
-<h2>Mapa del conocimiento</h2><div class="map" id="map"></div>
-<h2>Notas recientes</h2><div class="src" id="src"></div><div class="grid" id="feed"></div>
-<h2>Fuentes para tener a mano</h2>
-<div class="links">
-<a href="https://es.wikipedia.org" target="_blank">Wikipedia</a>
-<a href="https://www.bbc.com/mundo" target="_blank">BBC Mundo</a>
-<a href="https://aeon.co" target="_blank">Aeon</a>
-<a href="https://www.quantamagazine.org" target="_blank">Quanta</a>
-<a href="https://www.openculture.com" target="_blank">Open Culture</a>
-<a href="https://www.themarginalian.org" target="_blank">The Marginalian</a>
-<a href="https://www.khanacademy.org" target="_blank">Khan Academy</a>
-<a href="https://www.youtube.com/@kurzgesagt" target="_blank">Kurzgesagt</a>
-<a href="https://www.youtube.com/@CrashCourse" target="_blank">CrashCourse</a>
-<a href="https://www.pagina12.com.ar/secciones/cultura-y-espectaculos" target="_blank">P&aacute;gina/12 Cultura</a>
-<a href="https://www.lanacion.com.ar/cultura/" target="_blank">La Naci&oacute;n Cultura</a>
-</div></div>
+<label class="ck"><input type="checkbox" data-k="anotar"> Anotar una idea con mis palabras</label></div>
+<h2 class="sec">Todos los temas</h2><div class="map" id="map"></div>
+<h2 class="sec">Notas recientes</h2><div class="src" id="src"></div><div class="grid" id="feed"></div>
+</div>
+<div class="ov" id="ov"><div class="pn"><button class="x" id="cl">&times;</button><div class="pimg" id="pimg"></div><div class="pb"><div class="tag" id="pa"></div><h2 id="pt"></h2><p id="px"></p><h4>Leer en las fuentes l&iacute;deres</h4><div class="links" id="pl"></div></div></div></div>
 <script>
 const $=s=>document.querySelector(s);const hoy=new Date();
 $('#date').textContent=hoy.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const dayKey=hoy.toISOString().slice(0,10);
 const dayNum=Math.floor((hoy-new Date(hoy.getFullYear(),0,0))/864e5);
 const areas=[
-{n:"Psicología y comportamiento humano",s:["Sesgos cognitivos","Neuroplasticidad","Disonancia cognitiva","Formación de hábitos","Efecto espectador","Conformidad y pensamiento de grupo","Toma de decisiones","Indefensión aprendida","Memoria y atención","Motivación interna y externa","Prueba social","Personalidad","Percepción de la realidad","Emoción y razonamiento"]},
-{n:"Economía y sistemas económicos",s:["Oferta y demanda","Inflación y deflación","Costo de oportunidad","Política fiscal y monetaria","Recesiones y ciclos económicos","Teoría de juegos","Economía del comportamiento","Desigualdad de renta","Economía keynesiana","Monopolios y oligopolios","Bienes públicos y externalidades","Economía informal","Sistemas monetarios internacionales","Escasez"]},
-{n:"Historia y civilizaciones",s:["Mesopotamia","Imperio bizantino","Imperio otomano","Imperio mongol","Imperio persa","Imperio gupta","Dinastía Han","Civilización azteca","Civilización maya","Reforma protestante","Tráfico transatlántico de personas esclavizadas","Restauración Meiji","Unificación de Alemania","Historia del comercio mundial"]},
-{n:"Geopolítica y relaciones internacionales",s:["Poder blando y poder coercitivo","Trampa de Tucídides","Dilema de seguridad","Puntos estratégicos de paso","Disuasión nuclear","Sur Global","ONU, OMC y FMI","Sanciones económicas","Realismo y liberalismo","Recursos naturales y energía","Hegemonía regional","Multilateralismo","Refugiados","Fronteras y rutas marítimas"]},
-{n:"Política y gobierno",s:["Democracia y autoritarismo","Separación de poderes","Sistemas electorales","Populismo y nacionalismo","Federalismo","Polarización","Grupos de interés y lobby","Burocracia","Legitimidad política","Desobediencia civil","Estado de bienestar","Rendición de cuentas","Propaganda y opinión pública","Descentralización"]},
-{n:"Lengua y literatura",s:["Lingüística","Sociolingüística","Psicolingüística","Adquisición del lenguaje","Literatura de Shakespeare","Literatura poscolonial","Crítica literaria","Semántica","Pragmática","Evolución de las lenguas","Poesía moderna","Medios de comunicación"]},
-{n:"Ciencia",s:["Genética","Evolución","Neurociencia","Fisiología humana","Microbiología","Inmunología","Mecánica cuántica","Termodinámica","Astrofísica","Cambio climático","Biotecnología"]},
-{n:"Tecnología de la información",s:["Algoritmos y estructuras de datos","Inteligencia artificial","Aprendizaje automático","Aprendizaje profundo","Seguridad cibernética","Criptografía","Ciencia de datos","Computación en la nube","Blockchain","Interacción persona-ordenador","Lógica de programación"]},
-{n:"Ciencias de la Tierra",s:["Petrología","Estratigrafía","Glaciología","Ciencias atmosféricas","Paleoclimatología","Biogeoquímica","Teledetección","Geología planetaria","Riesgos naturales","Geología marina","Hidrometeorología","Sedimentología","Geoquímica"]},
-{n:"Filosofía y pensamiento",s:["Ética","Epistemología","Estoicismo","Existencialismo","Lógica","Filosofía de la mente","Filosofía política","Estética","Fenomenología"]},
-{n:"Arte, arquitectura y diseño",s:["Renacimiento","Modernismo","Bauhaus","Brutalismo","Impresionismo","Arte contemporáneo","Historia de la fotografía","Teoría del color","Urbanismo"]},
-{n:"Cine, música y cultura popular",s:["Nouvelle vague","Cine argentino","Jazz","Rock nacional","Música clásica","Tango","Hip hop","Historia del cine","Cultura de internet"]},
-{n:"Matemática y lógica",s:["Probabilidad","Estadística","Teoría de números","Geometría","Cálculo","Paradojas","Teoría de grafos"]}];
-const N=areas.length;const ai=dayNum%N;const a=areas[ai];const sub=a.s[Math.floor(dayNum/N)%a.s.length];
-const W=q=>'https://es.wikipedia.org/w/index.php?search='+encodeURIComponent(q);
-const G=(q,k)=>'https://www.google.com/search?q='+encodeURIComponent(q)+(k||'');
-$('#area').textContent=(ai+1)+' · '+a.n;$('#sub').textContent=sub;
-$('#subLinks').innerHTML=`<a target="_blank" href="${W(sub)}">Wikipedia</a><a target="_blank" href="${G(sub+' explicado fácil')}">Explicación fácil</a><a target="_blank" href="${G(sub+' explicado',"&tbm=vid")}">Videos</a><a target="_blank" href="${G(sub+' libros recomendados')}">Libros</a>`;
-$('#map').innerHTML=areas.map((x,i)=>`<details class="box${i===ai?' hoy':''}"${i===ai?' open':''}><summary>${i+1} · ${x.n}</summary><div class="links">${x.s.map(s=>`<a target="_blank" href="${W(s)}">${s}</a>`).join('')}</div></details>`).join('');
+{n:"Psicología y comportamiento humano",s:["Sesgos cognitivos","Neuroplasticidad","Disonancia cognitiva","Formación de hábitos","Efecto espectador","Conformidad y pensamiento de grupo","Toma de decisiones","Indefensión aprendida","Memoria y atención","Motivación intrínseca y extrínseca","Prueba social","Personalidad","Percepción","Emoción y razonamiento"],f:[["Psychology Today","psychologytoday.com"],["Simply Psychology","simplypsychology.org"],["APA","apa.org"],["Greater Good (Berkeley)","greatergood.berkeley.edu"],["Verywell Mind","verywellmind.com"]]},
+{n:"Economía y sistemas económicos",s:["Oferta y demanda","Inflación","Costo de oportunidad","Política fiscal","Política monetaria","Ciclo económico","Teoría de juegos","Economía conductual","Desigualdad económica","Keynesianismo","Monopolio","Externalidad","Economía informal","Sistema monetario internacional","Escasez"],f:[["Investopedia","investopedia.com"],["FMI","imf.org"],["Our World in Data","ourworldindata.org"],["The Economist","economist.com"],["Banco Mundial","worldbank.org"],["Khan Academy","khanacademy.org"]]},
+{n:"Historia y civilizaciones",s:["Mesopotamia","Imperio bizantino","Imperio otomano","Imperio mongol","Imperio persa","Imperio Gupta","Dinastía Han","Imperio azteca","Civilización maya","Reforma protestante","Trata transatlántica de esclavos","Restauración Meiji","Unificación de Alemania","Historia del comercio"],f:[["World History Encyclopedia","worldhistory.org"],["Britannica","britannica.com"],["BBC History","bbc.co.uk"],["Smithsonian","smithsonianmag.com"],["History.com","history.com"],["National Geographic","nationalgeographic.com"]]},
+{n:"Geopolítica y relaciones internacionales",s:["Poder blando","Trampa de Tucídides","Dilema de seguridad","Cuellos de botella marítimos","Disuasión nuclear","Sur Global","Organización Mundial del Comercio","Sanción económica","Realismo en relaciones internacionales","Liberalismo en relaciones internacionales","Hegemonía","Multilateralismo","Crisis de refugiados","Geopolítica de la energía"],f:[["Council on Foreign Relations","cfr.org"],["Foreign Affairs","foreignaffairs.com"],["Real Instituto Elcano","realinstitutoelcano.org"],["Chatham House","chathamhouse.org"],["Carnegie","carnegieendowment.org"],["CARI","cari.org.ar"]]},
+{n:"Política y gobierno",s:["Democracia","Autoritarismo","Separación de poderes","Sistema electoral","Populismo","Nacionalismo","Federalismo","Polarización política","Lobby","Burocracia","Legitimidad política","Desobediencia civil","Estado de bienestar","Rendición de cuentas","Propaganda"],f:[["Britannica","britannica.com"],["Brookings","brookings.edu"],["Freedom House","freedomhouse.org"],["International IDEA","idea.int"],["Stanford Encyclopedia of Philosophy","plato.stanford.edu"],["Chequeado","chequeado.com"]]},
+{n:"Lengua y literatura",s:["Lingüística","Sociolingüística","Psicolingüística","Adquisición del lenguaje","William Shakespeare","Literatura poscolonial","Crítica literaria","Semántica","Pragmática","Evolución de las lenguas","Poesía moderna","Medios de comunicación"],f:[["RAE","rae.es"],["Biblioteca Cervantes Virtual","cervantesvirtual.com"],["Poetry Foundation","poetryfoundation.org"],["Britannica","britannica.com"],["JSTOR Daily","daily.jstor.org"],["Open Culture","openculture.com"]]},
+{n:"Ciencia",s:["Genética","Evolución","Neurociencia","Fisiología humana","Microbiología","Inmunología","Mecánica cuántica","Termodinámica","Astrofísica","Cambio climático","Biotecnología"],f:[["Nature","nature.com"],["Scientific American","scientificamerican.com"],["Quanta Magazine","quantamagazine.org"],["NASA","nasa.gov"],["Science","science.org"],["Khan Academy","khanacademy.org"]]},
+{n:"Tecnología de la información",s:["Algoritmo","Estructura de datos","Inteligencia artificial","Aprendizaje automático","Aprendizaje profundo","Seguridad informática","Criptografía","Ciencia de datos","Computación en la nube","Cadena de bloques","Interacción persona-computadora","Programación"],f:[["MIT Technology Review","technologyreview.com"],["Ars Technica","arstechnica.com"],["IEEE Spectrum","spectrum.ieee.org"],["Wired","wired.com"],["freeCodeCamp","freecodecamp.org"],["arXiv","arxiv.org"]]},
+{n:"Ciencias de la Tierra",s:["Petrología","Estratigrafía","Glaciología","Ciencias atmosféricas","Paleoclimatología","Biogeoquímica","Teledetección","Geología planetaria","Riesgo natural","Geología marina","Hidrometeorología","Sedimentología","Geoquímica"],f:[["USGS","usgs.gov"],["NASA Earth Observatory","earthobservatory.nasa.gov"],["NOAA","noaa.gov"],["National Geographic","nationalgeographic.com"],["Britannica","britannica.com"],["Geological Society","geolsoc.org.uk"]]},
+{n:"Filosofía y pensamiento",s:["Ética","Epistemología","Estoicismo","Existencialismo","Lógica","Filosofía de la mente","Filosofía política","Estética","Fenomenología"],f:[["Stanford Encyclopedia of Philosophy","plato.stanford.edu"],["Internet Encyclopedia of Philosophy","iep.utm.edu"],["Aeon","aeon.co"],["Philosophy Now","philosophynow.org"],["Britannica","britannica.com"]]},
+{n:"Arte, arquitectura y diseño",s:["Renacimiento","Modernismo","Bauhaus","Brutalismo","Impresionismo","Arte contemporáneo","Historia de la fotografía","Teoría del color","Urbanismo"],f:[["Google Arts & Culture","artsandculture.google.com"],["Met Museum","metmuseum.org"],["ArchDaily","archdaily.com"],["Plataforma Arquitectura","plataformaarquitectura.cl"],["Dezeen","dezeen.com"],["Khan Academy","khanacademy.org"]]},
+{n:"Cine, música y cultura popular",s:["Nouvelle vague","Cine argentino","Jazz","Rock nacional","Música clásica","Tango","Hip hop","Historia del cine","Cultura de internet"],f:[["Criterion","criterion.com"],["Letterboxd","letterboxd.com"],["BFI Sight & Sound","bfi.org.uk"],["Pitchfork","pitchfork.com"],["AllMusic","allmusic.com"],["Rolling Stone","rollingstone.com"]]},
+{n:"Matemática y lógica",s:["Probabilidad","Estadística","Teoría de números","Geometría","Cálculo","Paradoja","Teoría de grafos"],f:[["Wolfram MathWorld","mathworld.wolfram.com"],["Khan Academy","khanacademy.org"],["Quanta Magazine","quantamagazine.org"],["Math is Fun","mathsisfun.com"],["3Blue1Brown","3blue1brown.com"]]}];
+const N=areas.length;
+const topicOf=i=>areas[i].s[(dayNum+i*5)%areas[i].s.length];
+const cache={};
+function info(t){if(cache[t])return cache[t];
+cache[t]=fetch('https://es.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(t)+'&gsrnamespace=0&gsrlimit=1&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=900&exintro=1&explaintext=1&exsentences=3&format=json&origin=*').then(r=>r.json()).then(j=>{const p=j.query&&Object.values(j.query.pages)[0];return p?{img:(p.thumbnail&&p.thumbnail.source)||'',ex:p.extract||'',title:p.title}:{img:'',ex:'',title:''}}).catch(()=>({img:'',ex:'',title:''}));return cache[t]}
+const order=areas.map((a,i)=>i);for(let k=0;k<dayNum%N;k++)order.push(order.shift());
+const cls=p=>p===0?' big':(p===5||p>=10)?' wide':'';
+$('#mosaic').innerHTML=order.map((i,p)=>{const t=topicOf(i);const h=i*27;return `<div class="tile${cls(p)}" data-a="${i}" data-t="${t}" style="background:linear-gradient(135deg,hsl(${h},40%,26%),hsl(${(h+50)%360},45%,14%))"><div class="bg"></div><div class="in"><div class="ar">${areas[i].n}</div><h3>${t}</h3><p class="ex"></p></div></div>`}).join('');
+document.querySelectorAll('.tile').forEach(el=>{info(el.dataset.t).then(d=>{if(d.img){const b=el.querySelector('.bg');b.style.backgroundImage=`url('${d.img}')`;b.classList.add('on')}const e=el.querySelector('.ex');if(e&&d.ex)e.textContent=d.ex.length>200?d.ex.slice(0,200)+'…':d.ex})});
+$('#map').innerHTML=areas.map((x,i)=>`<details class="box"><summary>${i+1} · ${x.n}</summary><div class="links" style="margin-top:12px">${x.s.map(s=>`<button class="chip" data-a="${i}" data-t="${s}">${s}</button>`).join('')}</div></details>`).join('');
+function openP(i,t){const a=areas[i];$('#pa').textContent=a.n;$('#pt').textContent=t;$('#px').textContent='Cargando…';$('#pimg').style.backgroundImage='none';$('#pimg').style.display='none';
+const q=encodeURIComponent;
+$('#pl').innerHTML=a.f.map(f=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${q(t+' site:'+f[1])}">${f[0]}</a>`).join('')+`<a target="_blank" rel="noopener" href="https://es.wikipedia.org/w/index.php?search=${q(t)}">Wikipedia</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(t+' explicado')}">Videos</a>`;
+$('#ov').classList.add('on');
+info(t).then(d=>{$('#px').textContent=d.ex||'Sin resumen disponible. Usá las fuentes de abajo.';if(d.img){$('#pimg').style.display='block';$('#pimg').style.backgroundImage=`url('${d.img}')`}})}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-t]');if(el&&el.dataset.a!==undefined){openP(+el.dataset.a,el.dataset.t);return}
+if(e.target.id==='ov'||e.target.id==='cl')$('#ov').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').classList.remove('on')});
 document.querySelectorAll('input[data-k]').forEach(c=>{const k='cult-'+dayKey+'-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}});
 const feeds=[{n:"BBC Mundo",u:"https://feeds.bbci.co.uk/mundo/rss.xml"},{n:"Aeon",u:"https://aeon.co/feed.rss"},{n:"Quanta",u:"https://www.quantamagazine.org/feed/"},{n:"Open Culture",u:"https://www.openculture.com/feed"},{n:"Hyperallergic",u:"https://hyperallergic.com/feed/"},{n:"Página/12",u:"https://www.pagina12.com.ar/rss/secciones/cultura-y-espectaculos/notas"}];
 const data={};let current="Todas";
 function img(it){if(it.thumbnail)return it.thumbnail;if(it.enclosure&&it.enclosure.link)return it.enclosure.link;const m=(it.content||it.description||"").match(/<img[^>]+src=["']([^"']+)/i);return m?m[1]:""}
-function strip(h){const d=document.createElement('div');d.innerHTML=h||"";return(d.textContent||"").trim()}
 function render(){let items=[];
 for(const f of feeds){if(data[f.n]&&(current==="Todas"||current===f.n))items=items.concat(data[f.n].map(i=>({...i,src:f.n})))}
 items.sort((a,b)=>new Date(b.pubDate.replace(' ','T'))-new Date(a.pubDate.replace(' ','T')));
-if(!items.length){$('#feed').innerHTML='<div class="msg">No pude cargar las notas ahora. Revisá la conexión; mientras tanto usá las fuentes de abajo.</div>';return}
-const withImg=items.filter(i=>i.img);
-const h=withImg[dayNum%Math.min(withImg.length,6)]||items[0];
-$('#hero').innerHTML=`<a class="hero" target="_blank" href="${h.link}"><div class="img" style="background-image:url('${h.img}')"></div><div class="body"><div class="tag">Para leer hoy · ${h.src}</div><h3>${h.title}</h3><p>${h.desc.slice(0,220)}${h.desc.length>220?'…':''}</p><span class="btn">Abrir y leer →</span></div></a>`;
-$('#feed').innerHTML=items.filter(i=>i!==h).slice(0,24).map(i=>`<a class="card" target="_blank" href="${i.link}"><div class="im" style="background-image:url('${i.img}')"></div><div class="t"><b>${i.title}</b><span>${i.src} · ${new Date(i.pubDate.replace(' ','T')).toLocaleDateString('es-AR',{day:'numeric',month:'short'})}</span></div></a>`).join('')}
+if(!items.length){$('#feed').innerHTML='<div class="msg">No pude cargar las notas ahora. Los temas de arriba funcionan igual.</div>';return}
+$('#feed').innerHTML=items.slice(0,24).map(i=>`<a class="card" target="_blank" href="${i.link}"><div class="im" style="background-image:url('${i.img}')"></div><div class="t"><b>${i.title}</b><span>${i.src} · ${new Date(i.pubDate.replace(' ','T')).toLocaleDateString('es-AR',{day:'numeric',month:'short'})}</span></div></a>`).join('')}
 function buttons(){const names=["Todas",...feeds.filter(f=>data[f.n]).map(f=>f.n)];
 $('#src').innerHTML=names.map(n=>`<button class="${n===current?'on':''}" data-n="${n}">${n}</button>`).join('');
 $('#src').querySelectorAll('button').forEach(b=>b.onclick=()=>{current=b.dataset.n;buttons();render()})}
-Promise.all(feeds.map(f=>fetch("https://api.rss2json.com/v1/api.json?count=12&rss_url="+encodeURIComponent(f.u)).then(r=>r.json()).then(j=>{if(j.status==="ok")data[f.n]=j.items.map(i=>({title:i.title,link:i.link,pubDate:i.pubDate,img:img(i),desc:strip(i.description)}))}).catch(()=>{}))).then(()=>{buttons();render()});
+Promise.all(feeds.map(f=>fetch("https://api.rss2json.com/v1/api.json?count=12&rss_url="+encodeURIComponent(f.u)).then(r=>r.json()).then(j=>{if(j.status==="ok")data[f.n]=j.items.map(i=>({title:i.title,link:i.link,pubDate:i.pubDate,img:img(i)}))}).catch(()=>{}))).then(()=>{buttons();render()});
 </script></body></html>
