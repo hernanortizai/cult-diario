@@ -114,4 +114,68 @@ function buttons(){const names=["Todas",...feeds.filter(f=>data[f.n]).map(f=>f.n
 $('#src').innerHTML=names.map(n=>`<button class="${n===current?'on':''}" data-n="${n}">${n}</button>`).join('');
 $('#src').querySelectorAll('button').forEach(b=>b.onclick=()=>{current=b.dataset.n;buttons();render()})}
 Promise.all(feeds.map(f=>fetch("https://api.rss2json.com/v1/api.json?count=12&rss_url="+encodeURIComponent(f.u)).then(r=>r.json()).then(j=>{if(j.status==="ok")data[f.n]=j.items.map(i=>({title:i.title,link:i.link,pubDate:i.pubDate,img:img(i)}))}).catch(()=>{}))).then(()=>{buttons();render()});
+</script><!--EXT-ARTICULO-->
+<style>
+.pn{max-width:980px}
+.pimg{height:340px}
+#pfull .sec{margin:24px 0 0}
+#pfull .sec h3{font-size:21px;margin:0 0 8px;color:var(--tx)}
+#pfull p{color:#c9c9c6;margin:0 0 12px;line-height:1.7;font-size:16px}
+#pfull .intro p{font-size:17px;color:#e2e2df}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:18px 0}
+.gal figure{margin:0}
+.gal img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#222;display:block}
+.gal figcaption{font-size:11px;color:var(--mut);margin-top:4px;line-height:1.3;max-height:2.6em;overflow:hidden}
+.full{display:inline-block;margin:6px 0 20px;padding:10px 16px;border:1px solid var(--ac);color:var(--ac);border-radius:8px;font-size:14px}
+</style>
+<script>
+(function(){
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SKIP=/^(referencias|enlaces externos|v[eé]ase tambi[eé]n|notas|bibliograf[ií]a|fuentes|notas y referencias|literatura|obras citadas)$/i;
+const full={};
+function cut(s,n){if(s.length<=n)return s;const c=s.slice(0,n);const i=c.lastIndexOf('. ');return (i>n*0.5?c.slice(0,i+1):c)+(i>n*0.5?'':'…')}
+async function getFull(t){
+ if(full[t])return full[t];
+ full[t]=(async()=>{
+  try{
+   const s=await fetch('https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(t)+'&srlimit=1&format=json&origin=*').then(r=>r.json());
+   const title=s.query.search[0].title;
+   const [r,m]=await Promise.all([
+    fetch('https://es.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=wiki&titles='+encodeURIComponent(title)+'&format=json&origin=*').then(r=>r.json()),
+    fetch('https://es.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(title.replace(/ /g,'_'))).then(r=>r.json()).catch(()=>({items:[]}))
+   ]);
+   const page=Object.values(r.query.pages)[0];
+   const parts=(page.extract||'').split(/\n=+\s*(.+?)\s*=+\n/);
+   const intro=parts[0];const secs=[];
+   for(let i=1;i<parts.length;i+=2){const h=parts[i],b=(parts[i+1]||'').trim();if(!SKIP.test(h)&&b.length>80)secs.push({h,b})}
+   const imgs=(m.items||[]).filter(x=>x.type==='image'&&x.showInGallery&&x.srcset&&x.srcset.length).map(x=>({src:'https:'+x.srcset[x.srcset.length>1?1:0].src,cap:(x.caption&&x.caption.text)||''})).slice(0,10);
+   return {title,intro,secs,imgs};
+  }catch(e){return null}
+ })();
+ return full[t];
+}
+function gal(a){return a.length?'<div class="gal">'+a.map(i=>`<figure><a target="_blank" rel="noopener" href="${esc(i.src)}"><img loading="lazy" src="${esc(i.src)}" alt=""></a>${i.cap?`<figcaption>${esc(i.cap)}</figcaption>`:''}</figure>`).join('')+'</div>':''}
+function paras(t){return t.split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('')}
+window.openP=function(i,t){
+ const a=areas[i];const q=encodeURIComponent;
+ $('#pa').textContent=a.n;$('#pt').textContent=t;
+ $('#px').style.display='none';
+ let box=$('#pfull');if(!box){box=document.createElement('div');box.id='pfull';$('#px').insertAdjacentElement('afterend',box)}
+ box.innerHTML='<p>Cargando artículo…</p>';
+ $('#pimg').style.display='none';$('#pimg').style.backgroundImage='none';
+ $('#pl').innerHTML=a.f.map(f=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${q(t+' site:'+f[1])}">${f[0]}</a>`).join('')+`<a target="_blank" rel="noopener" href="https://es.wikipedia.org/w/index.php?search=${q(t)}">Wikipedia</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(t+' explicado')}">Videos</a>`;
+ $('#ov').classList.add('on');$('.pn').scrollTop=0;
+ getFull(t).then(d=>{
+  if(!d){box.innerHTML='<p>No pude cargar el artículo. Usá las fuentes de abajo.</p>';return}
+  if(d.imgs[0]){$('#pimg').style.display='block';$('#pimg').style.backgroundImage=`url('${d.imgs[0].src}')`}
+  const rest=d.imgs.slice(1);
+  let h='<div class="intro">'+paras(cut(d.intro.trim(),2200))+'</div>'+gal(rest.slice(0,4));
+  d.secs.slice(0,7).forEach(s=>{h+=`<div class="sec"><h3>${esc(s.h)}</h3>${paras(cut(s.b,1800))}</div>`});
+  h+=gal(rest.slice(4));
+  h+=`<a class="full" target="_blank" rel="noopener" href="https://es.wikipedia.org/wiki/${encodeURIComponent(d.title.replace(/ /g,'_'))}">Leer el artículo completo en Wikipedia →</a>`;
+  box.innerHTML=h;
+ });
+};
+})();
 </script></body></html>
+
