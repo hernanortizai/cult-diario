@@ -1,181 +1,266 @@
 ﻿<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cultura hoy</title>
+<!--NOTICIAS-BOARD-->
 <style>
-:root{--bg:#0e0f11;--card:#17191d;--line:#262a30;--tx:#e8e8e6;--mut:#8b9098;--ac:#7fb4a3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,sans-serif}
-.wrap{max-width:1300px;margin:0 auto;padding:32px 24px 64px}
-h1{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin:0 0 4px;font-weight:600}
-.date{color:var(--mut);margin-bottom:24px}
-h2.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:44px 0 16px;font-weight:600}
+:root{--bg:#0b0c0e;--card:#15171b;--line:#23262c;--tx:#ececea;--mut:#8b9098;--ac:#7fb4a3;--live:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,sans-serif}
 a{color:inherit;text-decoration:none}
-.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
-.tile{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
-.tile .bg{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .5s;opacity:0}
-.tile .bg.on{opacity:1}
-.tile:hover .bg{transform:scale(1.07)}
-.tile::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.12) 65%)}
-.tile .in{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;z-index:2}
-.tile .ar{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.8}
-.tile h3{margin:4px 0 0;font-size:19px;line-height:1.2;color:#fff}
-.tile .ex{display:none;margin:8px 0 0;font-size:14px;color:#ddd;line-height:1.45}
-.tile.big{grid-column:span 2;grid-row:span 2}.tile.big h3{font-size:34px}.tile.big .ex{display:block}
-.tile.wide{grid-column:span 2}.tile.wide .ex{display:block;font-size:13px;max-height:2.9em;overflow:hidden}
-.tile.big .ar::before{content:"Tema principal · "}
-.goal{display:flex;gap:24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-top:16px;align-items:center}
-.goal b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-label.ck{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:15px}
-input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
-.links a,.chip{display:inline-block;margin:0 8px 8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer;background:none;color:var(--tx)}
-.links a:hover,.chip:hover{border-color:var(--ac);color:var(--ac)}
-.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
-details.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-details summary{cursor:pointer;font-weight:600;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details .links{margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
-.card:hover{border-color:var(--ac);transform:translateY(-2px)}
-.card .im{height:150px;background:#222 center/cover no-repeat}
-.card .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
-.card .t b{font-weight:600;line-height:1.3}.card .t span{font-size:12px;color:var(--mut)}
-.src{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.src button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 12px;border-radius:20px;cursor:pointer;font-size:13px}
-.src button.on{border-color:var(--ac);color:var(--ac)}
-.msg{color:var(--mut);padding:20px;border:1px dashed var(--line);border-radius:10px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-.ov.on{display:flex}
-.pn{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;position:relative}
-.pn .x{position:absolute;top:10px;right:12px;z-index:3;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
-.pimg{height:260px;background:#222 center/cover no-repeat}
-.pb{padding:22px 26px 26px}
-.pb .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-.pb h2{margin:6px 0 12px;font-size:30px;line-height:1.15}
-.pb p{color:#c9c9c6;margin:0 0 18px}
-.pb h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-@media(max-width:900px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}.tile.big h3{font-size:26px}}
-</style></head><body><div class="wrap">
-<h1>Cultura hoy</h1><div class="date" id="date"></div>
-<div class="mosaic" id="mosaic"></div>
-<div class="goal"><b>Mi meta de hoy</b>
-<label class="ck"><input type="checkbox" data-k="leer"> Leer un tema a fondo</label>
-<label class="ck"><input type="checkbox" data-k="ver"> Ver un video o documental</label>
-<label class="ck"><input type="checkbox" data-k="anotar"> Anotar una idea con mis palabras</label></div>
-<h2 class="sec">Todos los temas</h2><div class="map" id="map"></div>
-<h2 class="sec">Notas recientes</h2><div class="src" id="src"></div><div class="grid" id="feed"></div>
+.top{position:sticky;top:0;z-index:40;background:rgba(11,12,14,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1500px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.03em;font-size:20px}.brand b{color:var(--ac)}
+.live{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.sp{flex:1}
+#q{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:8px 14px;width:240px;font-size:14px;outline:none;font-family:inherit}
+#q:focus{border-color:var(--ac)}
+.ib{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;height:36px;padding:0 14px;cursor:pointer;font-size:15px}
+.ib:hover{border-color:var(--ac);color:var(--ac)}
+.exp{border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600}
+.exp:hover{background:var(--ac);color:#0b0c0e}
+.tick{display:flex;align-items:center;border-top:1px solid var(--line);background:#101216;height:36px;overflow:hidden}
+.tl{background:var(--live);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:0 14px;height:100%;display:flex;align-items:center;flex:none}
+.tw{overflow:hidden;flex:1}
+.tt{display:inline-flex;white-space:nowrap;animation:mq 240s linear infinite}
+.tt:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tt a{padding:0 26px;font-size:13.5px;color:#d6d6d3;position:relative;line-height:36px}
+.tt a::before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:var(--ac)}
+.tt a:hover{color:var(--ac)}
+.tt a i{font-style:normal;color:var(--mut);margin-right:8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:1500px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:1px solid transparent;color:var(--mut);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap;font-family:inherit}
+nav button:hover{color:var(--tx);background:var(--card)}
+nav button.on{background:var(--ac);color:#0b0c0e;font-weight:700}
+.prog{height:2px}.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width 1s linear}
+main{max-width:1500px;margin:0 auto;padding:22px 20px 70px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.head h1{margin:0;font-size:34px;line-height:1.1}
+.head p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{background:none;border:0;color:var(--mut);padding:6px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-family:inherit}
+.seg button.on{background:var(--tx);color:#0b0c0e;font-weight:700}
+.top2{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:16px}
+.hero{position:relative;border-radius:18px;overflow:hidden;height:clamp(340px,44vw,600px);background:var(--card);border:1px solid var(--line)}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .7s;pointer-events:none;display:block;overflow:hidden}
+.sl.on{opacity:1;pointer-events:auto}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;background:linear-gradient(135deg,hsl(var(--h) 38% 26%),hsl(calc(var(--h) + 50) 42% 12%))}
+.ps{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;opacity:.5;text-align:center;padding:8px}
+.sl .tx{position:absolute;left:0;right:0;bottom:0;padding:90px 34px 58px;background:linear-gradient(to top,rgba(0,0,0,.93),rgba(0,0,0,0))}
+.sl h2{margin:10px 0 8px;font-size:clamp(24px,3vw,42px);line-height:1.12;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.sl p{margin:0;color:#d3d3d0;max-width:780px;font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#cfd3d6;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cb .meta,.li .meta{color:var(--mut)}
+.tagAR{background:var(--ac);color:#0b0c0e;padding:2px 8px;border-radius:4px;font-weight:700}
+.tagMU{background:#3a4660;color:#fff;padding:2px 8px;border-radius:4px;font-weight:700}
+.nw{color:var(--live);font-weight:800}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer}
+.arr:hover{background:var(--ac);color:#000}
+.dots{position:absolute;left:34px;bottom:22px;z-index:3;display:flex;gap:8px}
+.dots button{width:34px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.dots button.on{background:var(--ac)}
+.side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;display:flex;flex-direction:column;overflow:hidden;max-height:600px}
+.side h3{margin:12px 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.li .th{flex:none;width:96px;height:70px;border-radius:8px;overflow:hidden;position:relative}
+.li .th .ps{font-size:11px}
+.li b{font-weight:600;line-height:1.3;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.li .meta{font-size:11px;margin-top:3px}
+.li:hover b{color:var(--ac)}
+.sh{display:flex;align-items:center;gap:12px;margin:42px 0 16px}
+.sh h2{margin:0;font-size:24px}
+.sh span{color:var(--mut);font-size:13px}
+.sh::after{content:"";flex:1;height:1px;background:var(--line);order:3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.cd:hover{border-color:var(--ac);transform:translateY(-3px)}
+.iw{position:relative;aspect-ratio:16/10;overflow:hidden}
+.iw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cd:hover .iw img{transform:scale(1.05)}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb b{font-size:18px;line-height:1.28;font-weight:700}
+.cb p{margin:0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cd.big{grid-column:span 2;flex-direction:row}
+.cd.big .iw{aspect-ratio:auto;flex:1.3;min-height:320px}
+.cd.big .cb{flex:1;justify-content:center;padding:22px}
+.cd.big .cb b{font-size:27px}
+.more{display:block;margin:24px auto 0;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:10px 26px;cursor:pointer;font-size:14px;font-family:inherit}
+.more:hover{border-color:var(--ac);color:var(--ac)}
+.sk,.sk2 .iw,.sk2 .l{background:linear-gradient(90deg,#16181c,#1d2026,#16181c);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.sk2 .l{height:14px;border-radius:6px;margin:6px 0}.sk2 .l.s{width:60%}
+.empty{color:var(--mut);padding:26px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.foot{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.7}
+@media(max-width:1000px){.top2{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.side{max-height:none}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.cd.big{grid-column:auto;flex-direction:column}.cd.big .iw{aspect-ratio:16/10;min-height:0}#q{width:110px}.nx{display:none}.bar{padding:8px 12px;gap:8px}.exp{padding:7px 12px}.sl .tx{padding:70px 18px 52px}.dots{left:18px}.head h1{font-size:28px}}
+</style></head><body>
+<header class="top">
+<div class="bar">
+<a class="brand" href="#portada">Cultura <b>hoy</b></a>
+<div class="live"><span class="dot"></span><span id="lu">Cargando…</span><span class="nx">· <span id="nx"></span></span></div>
+<div class="sp"></div>
+<input id="q" type="search" placeholder="Buscar titulares ( / )">
+<button class="ib" id="rf" title="Actualizar ahora">&#8635;</button>
+<a class="exp" href="explorar.html">Explorar &rarr;</a>
 </div>
-<div class="ov" id="ov"><div class="pn"><button class="x" id="cl">&times;</button><div class="pimg" id="pimg"></div><div class="pb"><div class="tag" id="pa"></div><h2 id="pt"></h2><p id="px"></p><h4>Leer en las fuentes l&iacute;deres</h4><div class="links" id="pl"></div></div></div></div>
-<script>
-const $=s=>document.querySelector(s);const hoy=new Date();
-$('#date').textContent=hoy.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const dayKey=hoy.toISOString().slice(0,10);
-const dayNum=Math.floor((hoy-new Date(hoy.getFullYear(),0,0))/864e5);
-const areas=[
-{n:"Psicología y comportamiento humano",s:["Sesgos cognitivos","Neuroplasticidad","Disonancia cognitiva","Formación de hábitos","Efecto espectador","Conformidad y pensamiento de grupo","Toma de decisiones","Indefensión aprendida","Memoria y atención","Motivación intrínseca y extrínseca","Prueba social","Personalidad","Percepción","Emoción y razonamiento"],f:[["Psychology Today","psychologytoday.com"],["Simply Psychology","simplypsychology.org"],["APA","apa.org"],["Greater Good (Berkeley)","greatergood.berkeley.edu"],["Verywell Mind","verywellmind.com"]]},
-{n:"Economía y sistemas económicos",s:["Oferta y demanda","Inflación","Costo de oportunidad","Política fiscal","Política monetaria","Ciclo económico","Teoría de juegos","Economía conductual","Desigualdad económica","Keynesianismo","Monopolio","Externalidad","Economía informal","Sistema monetario internacional","Escasez"],f:[["Investopedia","investopedia.com"],["FMI","imf.org"],["Our World in Data","ourworldindata.org"],["The Economist","economist.com"],["Banco Mundial","worldbank.org"],["Khan Academy","khanacademy.org"]]},
-{n:"Historia y civilizaciones",s:["Mesopotamia","Imperio bizantino","Imperio otomano","Imperio mongol","Imperio persa","Imperio Gupta","Dinastía Han","Imperio azteca","Civilización maya","Reforma protestante","Trata transatlántica de esclavos","Restauración Meiji","Unificación de Alemania","Historia del comercio"],f:[["World History Encyclopedia","worldhistory.org"],["Britannica","britannica.com"],["BBC History","bbc.co.uk"],["Smithsonian","smithsonianmag.com"],["History.com","history.com"],["National Geographic","nationalgeographic.com"]]},
-{n:"Geopolítica y relaciones internacionales",s:["Poder blando","Trampa de Tucídides","Dilema de seguridad","Cuellos de botella marítimos","Disuasión nuclear","Sur Global","Organización Mundial del Comercio","Sanción económica","Realismo en relaciones internacionales","Liberalismo en relaciones internacionales","Hegemonía","Multilateralismo","Crisis de refugiados","Geopolítica de la energía"],f:[["Council on Foreign Relations","cfr.org"],["Foreign Affairs","foreignaffairs.com"],["Real Instituto Elcano","realinstitutoelcano.org"],["Chatham House","chathamhouse.org"],["Carnegie","carnegieendowment.org"],["CARI","cari.org.ar"]]},
-{n:"Política y gobierno",s:["Democracia","Autoritarismo","Separación de poderes","Sistema electoral","Populismo","Nacionalismo","Federalismo","Polarización política","Lobby","Burocracia","Legitimidad política","Desobediencia civil","Estado de bienestar","Rendición de cuentas","Propaganda"],f:[["Britannica","britannica.com"],["Brookings","brookings.edu"],["Freedom House","freedomhouse.org"],["International IDEA","idea.int"],["Stanford Encyclopedia of Philosophy","plato.stanford.edu"],["Chequeado","chequeado.com"]]},
-{n:"Lengua y literatura",s:["Lingüística","Sociolingüística","Psicolingüística","Adquisición del lenguaje","William Shakespeare","Literatura poscolonial","Crítica literaria","Semántica","Pragmática","Evolución de las lenguas","Poesía moderna","Medios de comunicación"],f:[["RAE","rae.es"],["Biblioteca Cervantes Virtual","cervantesvirtual.com"],["Poetry Foundation","poetryfoundation.org"],["Britannica","britannica.com"],["JSTOR Daily","daily.jstor.org"],["Open Culture","openculture.com"]]},
-{n:"Ciencia",s:["Genética","Evolución","Neurociencia","Fisiología humana","Microbiología","Inmunología","Mecánica cuántica","Termodinámica","Astrofísica","Cambio climático","Biotecnología"],f:[["Nature","nature.com"],["Scientific American","scientificamerican.com"],["Quanta Magazine","quantamagazine.org"],["NASA","nasa.gov"],["Science","science.org"],["Khan Academy","khanacademy.org"]]},
-{n:"Tecnología de la información",s:["Algoritmo","Estructura de datos","Inteligencia artificial","Aprendizaje automático","Aprendizaje profundo","Seguridad informática","Criptografía","Ciencia de datos","Computación en la nube","Cadena de bloques","Interacción persona-computadora","Programación"],f:[["MIT Technology Review","technologyreview.com"],["Ars Technica","arstechnica.com"],["IEEE Spectrum","spectrum.ieee.org"],["Wired","wired.com"],["freeCodeCamp","freecodecamp.org"],["arXiv","arxiv.org"]]},
-{n:"Ciencias de la Tierra",s:["Petrología","Estratigrafía","Glaciología","Ciencias atmosféricas","Paleoclimatología","Biogeoquímica","Teledetección","Geología planetaria","Riesgo natural","Geología marina","Hidrometeorología","Sedimentología","Geoquímica"],f:[["USGS","usgs.gov"],["NASA Earth Observatory","earthobservatory.nasa.gov"],["NOAA","noaa.gov"],["National Geographic","nationalgeographic.com"],["Britannica","britannica.com"],["Geological Society","geolsoc.org.uk"]]},
-{n:"Filosofía y pensamiento",s:["Ética","Epistemología","Estoicismo","Existencialismo","Lógica","Filosofía de la mente","Filosofía política","Estética","Fenomenología"],f:[["Stanford Encyclopedia of Philosophy","plato.stanford.edu"],["Internet Encyclopedia of Philosophy","iep.utm.edu"],["Aeon","aeon.co"],["Philosophy Now","philosophynow.org"],["Britannica","britannica.com"]]},
-{n:"Arte, arquitectura y diseño",s:["Renacimiento","Modernismo","Bauhaus","Brutalismo","Impresionismo","Arte contemporáneo","Historia de la fotografía","Teoría del color","Urbanismo"],f:[["Google Arts & Culture","artsandculture.google.com"],["Met Museum","metmuseum.org"],["ArchDaily","archdaily.com"],["Plataforma Arquitectura","plataformaarquitectura.cl"],["Dezeen","dezeen.com"],["Khan Academy","khanacademy.org"]]},
-{n:"Cine, música y cultura popular",s:["Nouvelle vague","Cine argentino","Jazz","Rock nacional","Música clásica","Tango","Hip hop","Historia del cine","Cultura de internet"],f:[["Criterion","criterion.com"],["Letterboxd","letterboxd.com"],["BFI Sight & Sound","bfi.org.uk"],["Pitchfork","pitchfork.com"],["AllMusic","allmusic.com"],["Rolling Stone","rollingstone.com"]]},
-{n:"Matemática y lógica",s:["Probabilidad","Estadística","Teoría de números","Geometría","Cálculo","Paradoja","Teoría de grafos"],f:[["Wolfram MathWorld","mathworld.wolfram.com"],["Khan Academy","khanacademy.org"],["Quanta Magazine","quantamagazine.org"],["Math is Fun","mathsisfun.com"],["3Blue1Brown","3blue1brown.com"]]}];
-const N=areas.length;
-const topicOf=i=>areas[i].s[(dayNum+i*5)%areas[i].s.length];
-const cache={};
-function info(t){if(cache[t])return cache[t];
-cache[t]=fetch('https://es.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(t)+'&gsrnamespace=0&gsrlimit=1&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=900&exintro=1&explaintext=1&exsentences=3&format=json&origin=*').then(r=>r.json()).then(j=>{const p=j.query&&Object.values(j.query.pages)[0];return p?{img:(p.thumbnail&&p.thumbnail.source)||'',ex:p.extract||'',title:p.title}:{img:'',ex:'',title:''}}).catch(()=>({img:'',ex:'',title:''}));return cache[t]}
-const order=areas.map((a,i)=>i);for(let k=0;k<dayNum%N;k++)order.push(order.shift());
-const cls=p=>p===0?' big':(p===5||p>=10)?' wide':'';
-$('#mosaic').innerHTML=order.map((i,p)=>{const t=topicOf(i);const h=i*27;return `<div class="tile${cls(p)}" data-a="${i}" data-t="${t}" style="background:linear-gradient(135deg,hsl(${h},40%,26%),hsl(${(h+50)%360},45%,14%))"><div class="bg"></div><div class="in"><div class="ar">${areas[i].n}</div><h3>${t}</h3><p class="ex"></p></div></div>`}).join('');
-document.querySelectorAll('.tile').forEach(el=>{info(el.dataset.t).then(d=>{if(d.img){const b=el.querySelector('.bg');b.style.backgroundImage=`url('${d.img}')`;b.classList.add('on')}const e=el.querySelector('.ex');if(e&&d.ex)e.textContent=d.ex.length>200?d.ex.slice(0,200)+'…':d.ex})});
-$('#map').innerHTML=areas.map((x,i)=>`<details class="box"><summary>${i+1} · ${x.n}</summary><div class="links" style="margin-top:12px">${x.s.map(s=>`<button class="chip" data-a="${i}" data-t="${s}">${s}</button>`).join('')}</div></details>`).join('');
-function openP(i,t){const a=areas[i];$('#pa').textContent=a.n;$('#pt').textContent=t;$('#px').textContent='Cargando…';$('#pimg').style.backgroundImage='none';$('#pimg').style.display='none';
-const q=encodeURIComponent;
-$('#pl').innerHTML=a.f.map(f=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${q(t+' site:'+f[1])}">${f[0]}</a>`).join('')+`<a target="_blank" rel="noopener" href="https://es.wikipedia.org/w/index.php?search=${q(t)}">Wikipedia</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(t+' explicado')}">Videos</a>`;
-$('#ov').classList.add('on');
-info(t).then(d=>{$('#px').textContent=d.ex||'Sin resumen disponible. Usá las fuentes de abajo.';if(d.img){$('#pimg').style.display='block';$('#pimg').style.backgroundImage=`url('${d.img}')`}})}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-t]');if(el&&el.dataset.a!==undefined){openP(+el.dataset.a,el.dataset.t);return}
-if(e.target.id==='ov'||e.target.id==='cl')$('#ov').classList.remove('on')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').classList.remove('on')});
-document.querySelectorAll('input[data-k]').forEach(c=>{const k='cult-'+dayKey+'-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}});
-const feeds=[{n:"BBC Mundo",u:"https://feeds.bbci.co.uk/mundo/rss.xml"},{n:"Aeon",u:"https://aeon.co/feed.rss"},{n:"Quanta",u:"https://www.quantamagazine.org/feed/"},{n:"Open Culture",u:"https://www.openculture.com/feed"},{n:"Hyperallergic",u:"https://hyperallergic.com/feed/"},{n:"Página/12",u:"https://www.pagina12.com.ar/rss/secciones/cultura-y-espectaculos/notas"}];
-const data={};let current="Todas";
-function img(it){if(it.thumbnail)return it.thumbnail;if(it.enclosure&&it.enclosure.link)return it.enclosure.link;const m=(it.content||it.description||"").match(/<img[^>]+src=["']([^"']+)/i);return m?m[1]:""}
-function render(){let items=[];
-for(const f of feeds){if(data[f.n]&&(current==="Todas"||current===f.n))items=items.concat(data[f.n].map(i=>({...i,src:f.n})))}
-items.sort((a,b)=>new Date(b.pubDate.replace(' ','T'))-new Date(a.pubDate.replace(' ','T')));
-if(!items.length){$('#feed').innerHTML='<div class="msg">No pude cargar las notas ahora. Los temas de arriba funcionan igual.</div>';return}
-$('#feed').innerHTML=items.slice(0,24).map(i=>`<a class="card" target="_blank" href="${i.link}"><div class="im" style="background-image:url('${i.img}')"></div><div class="t"><b>${i.title}</b><span>${i.src} · ${new Date(i.pubDate.replace(' ','T')).toLocaleDateString('es-AR',{day:'numeric',month:'short'})}</span></div></a>`).join('')}
-function buttons(){const names=["Todas",...feeds.filter(f=>data[f.n]).map(f=>f.n)];
-$('#src').innerHTML=names.map(n=>`<button class="${n===current?'on':''}" data-n="${n}">${n}</button>`).join('');
-$('#src').querySelectorAll('button').forEach(b=>b.onclick=()=>{current=b.dataset.n;buttons();render()})}
-Promise.all(feeds.map(f=>fetch("https://api.rss2json.com/v1/api.json?count=12&rss_url="+encodeURIComponent(f.u)).then(r=>r.json()).then(j=>{if(j.status==="ok")data[f.n]=j.items.map(i=>({title:i.title,link:i.link,pubDate:i.pubDate,img:img(i)}))}).catch(()=>{}))).then(()=>{buttons();render()});
-</script><!--EXT-ARTICULO-->
-<style>
-.pn{max-width:980px}
-.pimg{height:340px}
-#pfull .sec{margin:24px 0 0}
-#pfull .sec h3{font-size:21px;margin:0 0 8px;color:var(--tx)}
-#pfull p{color:#c9c9c6;margin:0 0 12px;line-height:1.7;font-size:16px}
-#pfull .intro p{font-size:17px;color:#e2e2df}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:18px 0}
-.gal figure{margin:0}
-.gal img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#222;display:block}
-.gal figcaption{font-size:11px;color:var(--mut);margin-top:4px;line-height:1.3;max-height:2.6em;overflow:hidden}
-.full{display:inline-block;margin:6px 0 20px;padding:10px 16px;border:1px solid var(--ac);color:var(--ac);border-radius:8px;font-size:14px}
-</style>
+<div class="tick"><div class="tl">EN VIVO</div><div class="tw"><div class="tt" id="tt"></div></div></div>
+<nav id="nav"></nav>
+<div class="prog"><i id="pg"></i></div>
+</header>
+<main>
+<div class="head"><div><h1 id="ct"></h1><p id="cs"></p></div>
+<div class="seg" id="seg"><button data-s="all">Todo</button><button data-s="ar">Argentina</button><button data-s="mu">Mundo</button></div></div>
+<div class="top2"><div class="hero" id="hero"></div><aside class="side" id="side"></aside></div>
+<div id="views"></div>
+<div class="foot" id="fs"></div>
+</main>
 <script>
 (function(){
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SKIP=/^(referencias|enlaces externos|v[eé]ase tambi[eé]n|notas|bibliograf[ií]a|fuentes|notas y referencias|literatura|obras citadas)$/i;
-const full={};
-function cut(s,n){if(s.length<=n)return s;const c=s.slice(0,n);const i=c.lastIndexOf('. ');return (i>n*0.5?c.slice(0,i+1):c)+(i>n*0.5?'':'…')}
-async function getFull(t){
- if(full[t])return full[t];
- full[t]=(async()=>{
-  try{
-   const s=await fetch('https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(t)+'&srlimit=1&format=json&origin=*').then(r=>r.json());
-   const title=s.query.search[0].title;
-   const [r,m]=await Promise.all([
-    fetch('https://es.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=wiki&titles='+encodeURIComponent(title)+'&format=json&origin=*').then(r=>r.json()),
-    fetch('https://es.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(title.replace(/ /g,'_'))).then(r=>r.json()).catch(()=>({items:[]}))
-   ]);
-   const page=Object.values(r.query.pages)[0];
-   const parts=(page.extract||'').split(/\n=+\s*(.+?)\s*=+\n/);
-   const intro=parts[0];const secs=[];
-   for(let i=1;i<parts.length;i+=2){const h=parts[i],b=(parts[i+1]||'').trim();if(!SKIP.test(h)&&b.length>80)secs.push({h,b})}
-   const imgs=(m.items||[]).filter(x=>x.type==='image'&&x.showInGallery&&x.srcset&&x.srcset.length).map(x=>({src:'https:'+x.srcset[x.srcset.length>1?1:0].src,cap:(x.caption&&x.caption.text)||''})).slice(0,10);
-   return {title,intro,secs,imgs};
-  }catch(e){return null}
- })();
- return full[t];
-}
-function gal(a){return a.length?'<div class="gal">'+a.map(i=>`<figure><a target="_blank" rel="noopener" href="${esc(i.src)}"><img loading="lazy" src="${esc(i.src)}" alt=""></a>${i.cap?`<figcaption>${esc(i.cap)}</figcaption>`:''}</figure>`).join('')+'</div>':''}
-function paras(t){return t.split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('')}
-window.openP=function(i,t){
- const a=areas[i];const q=encodeURIComponent;
- $('#pa').textContent=a.n;$('#pt').textContent=t;
- $('#px').style.display='none';
- let box=$('#pfull');if(!box){box=document.createElement('div');box.id='pfull';$('#px').insertAdjacentElement('afterend',box)}
- box.innerHTML='<p>Cargando artículo…</p>';
- $('#pimg').style.display='none';$('#pimg').style.backgroundImage='none';
- $('#pl').innerHTML=a.f.map(f=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${q(t+' site:'+f[1])}">${f[0]}</a>`).join('')+`<a target="_blank" rel="noopener" href="https://es.wikipedia.org/w/index.php?search=${q(t)}">Wikipedia</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q(t+' explicado')}">Videos</a>`;
- $('#ov').classList.add('on');$('.pn').scrollTop=0;
- getFull(t).then(d=>{
-  if(!d){box.innerHTML='<p>No pude cargar el artículo. Usá las fuentes de abajo.</p>';return}
-  if(d.imgs[0]){$('#pimg').style.display='block';$('#pimg').style.backgroundImage=`url('${d.imgs[0].src}')`}
-  const rest=d.imgs.slice(1);
-  let h='<div class="intro">'+paras(cut(d.intro.trim(),2200))+'</div>'+gal(rest.slice(0,4));
-  d.secs.slice(0,7).forEach(s=>{h+=`<div class="sec"><h3>${esc(s.h)}</h3>${paras(cut(s.b,1800))}</div>`});
-  h+=gal(rest.slice(4));
-  h+=`<a class="full" target="_blank" rel="noopener" href="https://es.wikipedia.org/wiki/${encodeURIComponent(d.title.replace(/ /g,'_'))}">Leer el artículo completo en Wikipedia →</a>`;
-  box.innerHTML=h;
- });
-};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inf=c=>['Infobae','https://www.infobae.com/arc/outboundfeeds/rss/category/'+c+'/'];
+const ln=c=>['La Nación','https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/'+c+'/?outputType=xml'];
+const cl=c=>['Clarín','https://www.clarin.com/rss/'+c+'/'];
+const p12=c=>['Página/12','https://www.pagina12.com.ar/rss/secciones/'+c+'/notas'];
+const amb=c=>['Ámbito','https://www.ambito.com/rss/pages/'+c+'.xml'];
+const K=f=>[f[0],f[1],1];
+const CHE=['Chequeado','https://chequeado.com/feed/'],CON=['CONICET','https://www.conicet.gov.ar/feed/'],TSS=['Agencia TSS','https://www.unsam.edu.ar/tss/feed/'],RS=['Rolling Stone AR','https://www.rollingstone.com.ar/feed/'];
+const BBC=['BBC Mundo','https://feeds.bbci.co.uk/mundo/rss.xml'],ELP=['El País','https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada'],DW=['DW Español','https://rss.dw.com/rdf/rss-sp-all'],GW=['The Guardian','https://www.theguardian.com/world/rss'],AJ=['Al Jazeera','https://www.aljazeera.com/xml/rss/all.xml'];
+const AEON=['Aeon','https://aeon.co/feed.rss'],QUA=['Quanta','https://www.quantamagazine.org/feed/'],OC=['Open Culture','https://www.openculture.com/feed'];
+const CATS=[
+{id:'portada',n:'Portada',e:'🗞️',t:'Lo más importante de hoy, primero Argentina y después el mundo',
+ ar:[['Infobae','https://www.infobae.com/arc/outboundfeeds/rss/'],['La Nación','https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml'],['Clarín','https://www.clarin.com/rss/lo-ultimo/'],['Página/12','https://www.pagina12.com.ar/rss/portada'],['Perfil','https://www.perfil.com/feed'],amb('home')],
+ mu:[BBC,ELP,DW,GW,AJ]},
+{id:'politica',n:'Política',e:'🏛️',t:'Política y gobierno',
+ ar:[inf('politica'),ln('politica'),cl('politica'),p12('el-pais'),amb('politica'),CHE],
+ mu:[BBC,['El País América','https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada'],['The Guardian','https://www.theguardian.com/politics/rss'],['Politico','https://rss.politico.com/politics-news.xml'],DW]},
+{id:'economia',n:'Economía',e:'📈',t:'Economía y sistemas económicos',
+ ar:[amb('economia'),inf('economia'),ln('economia'),cl('economia'),p12('economia')],
+ mu:[['The Guardian','https://www.theguardian.com/business/rss'],['The Economist','https://www.economist.com/finance-and-economics/rss.xml'],['El País Economía','https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada'],['Our World in Data','https://ourworldindata.org/atom.xml'],['BBC Business','https://feeds.bbci.co.uk/news/business/rss.xml']]},
+{id:'geopolitica',n:'Geopolítica',e:'🌍',t:'Geopolítica y relaciones internacionales',
+ kw:/guerra|otan|onu\b|china|estados unidos|rusia|ucrania|israel|ir[aá]n|medio oriente|sanci|arancel|diplomac|cumbre|tratado|militar|taiw|venezuela|brasil|g20|brics|gaza|trump/i,
+ ar:[K(inf('mundo')),K(ln('el-mundo')),K(cl('mundo')),K(p12('el-mundo'))],
+ mu:[['Foreign Affairs','https://www.foreignaffairs.com/rss.xml'],['Real Instituto Elcano','https://www.realinstitutoelcano.org/feed/'],AJ,DW,GW,['Crisis Group','https://www.crisisgroup.org/rss']]},
+{id:'historia',n:'Historia',e:'🏺',t:'Historia y civilizaciones',
+ kw:/historia|hist[oó]ric|imperio|guerra mundial|siglo|arqueolog|patrimonio|memoria|dictadura|independencia|aniversario|antigu|civilizaci/i,
+ ar:[K(ln('cultura')),K(cl('cultura')),K(p12('cultura-y-espectaculos')),K(inf('cultura')),K(ln('sociedad'))],
+ mu:[['Smithsonian','https://www.smithsonianmag.com/rss/history/'],['History Today','https://www.historytoday.com/feed/rss.xml'],['Archaeology','https://archaeologymagazine.org/feed/'],AEON,OC]},
+{id:'psicologia',n:'Psicología',e:'🧠',t:'Psicología y comportamiento humano',
+ kw:/psicolog|mental|ansiedad|cerebr|emoci|conducta|terapia|psiquiatr|neuro|estr[eé]s|sue[ñn]o|h[aá]bito|depresi/i,
+ ar:[K(inf('salud')),K(ln('sociedad')),K(p12('sociedad')),K(cl('sociedad'))],
+ mu:[['Psyche','https://psyche.co/feed'],['PsyPost','https://www.psypost.org/feed'],['BPS Research Digest','https://digest.bps.org.uk/feed/'],AEON]},
+{id:'lengua',n:'Lengua y literatura',e:'📚',t:'Lengua y literatura',
+ kw:/libro|literatur|escritor|novela|poes[ií]a|lengua|idioma|\brae\b|premio|feria del libro|autor|cuento|editorial/i,
+ ar:[K(ln('cultura')),K(cl('cultura')),K(p12('cultura-y-espectaculos')),K(inf('cultura'))],
+ mu:[['The Guardian','https://www.theguardian.com/books/rss'],['Literary Hub','https://lithub.com/feed/'],['Fundéu','https://www.fundeu.es/feed/'],['El País Cultura','https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada'],OC]},
+{id:'ciencia',n:'Ciencia',e:'🔬',t:'Ciencia',
+ ar:[ln('ciencia'),p12('ciencia'),CON,TSS,cl('ciencia')],
+ mu:[QUA,['Scientific American','https://rss.sciam.com/ScientificAmerican-Global'],['Nature','https://www.nature.com/nature.rss'],['NASA','https://www.nasa.gov/feed/'],['Phys.org','https://phys.org/rss-feed/']]},
+{id:'tecnologia',n:'Tecnología',e:'💻',t:'Tecnología de la información',
+ ar:[inf('tecno'),ln('tecnologia'),cl('tecnologia')],
+ mu:[['Xataka','https://www.xataka.com/feedburner.xml'],['Ars Technica','https://feeds.arstechnica.com/arstechnica/index'],['MIT Technology Review','https://www.technologyreview.com/feed/'],['Wired','https://www.wired.com/feed/rss'],['The Verge','https://www.theverge.com/rss/index.xml']]},
+{id:'tierra',n:'Ciencias de la Tierra',e:'🌋',t:'Ciencias de la Tierra, clima y ambiente',
+ kw:/clima|sismo|terremoto|volc[aá]n|glaciar|meteorol|inundaci|sequ[ií]a|geolog|ambiente|temperatura|\bsmn\b|tormenta|ola de calor|oc[eé]an/i,
+ ar:[K(ln('ciencia')),K(inf('sociedad')),K(cl('sociedad')),K(p12('sociedad')),K(CON)],
+ mu:[['NASA Earth Observatory','https://earthobservatory.nasa.gov/feeds/earth-observatory.rss'],['The Guardian','https://www.theguardian.com/environment/rss'],['Carbon Brief','https://www.carbonbrief.org/feed/'],['Eos','https://eos.org/feed'],['Mongabay','https://news.mongabay.com/feed/']]},
+{id:'filosofia',n:'Filosofía',e:'🦉',t:'Filosofía y pensamiento',
+ kw:/filosof|pensador|[eé]tica|ensayo|pensamiento|humanidades/i,
+ ar:[K(ln('cultura')),K(cl('cultura')),K(p12('cultura-y-espectaculos')),K(inf('cultura'))],
+ mu:[AEON,['Daily Nous','https://dailynous.com/feed/'],['Nautilus','https://nautil.us/feed/'],['The Marginalian','https://www.themarginalian.org/feed/']]},
+{id:'arte',n:'Arte y arquitectura',e:'🏛',t:'Arte, arquitectura y diseño',
+ kw:/arte\b|muestra|museo|arquitect|dise[ñn]o|exposici|galer[ií]a|fotograf|escultur|pintur|bienal/i,
+ ar:[cl('arq'),K(ln('cultura')),K(p12('cultura-y-espectaculos')),K(inf('cultura'))],
+ mu:[['ArchDaily','https://feeds.feedburner.com/Archdaily'],['Plataforma Arquitectura','https://www.plataformaarquitectura.cl/cl/feed'],['Dezeen','https://www.dezeen.com/feed/'],['Hyperallergic','https://hyperallergic.com/feed/'],['Designboom','https://www.designboom.com/feed/']]},
+{id:'cine',n:'Cine y música',e:'🎬',t:'Cine, música y cultura popular',
+ ar:[cl('espectaculos'),ln('espectaculos'),p12('cultura-y-espectaculos'),RS],
+ mu:[['The Guardian Film','https://www.theguardian.com/film/rss'],['The Guardian Music','https://www.theguardian.com/music/rss'],['Pitchfork','https://pitchfork.com/feed/feed-album-reviews/rss'],['IndieWire','https://www.indiewire.com/feed/'],['Variety','https://variety.com/feed/']]},
+{id:'matematica',n:'Matemática',e:'∑',t:'Matemática y lógica',
+ kw:/matem|algoritm|estad[ií]stic|f[ií]sica|n[uú]mero|probabilidad|olimp|math|prime|proof|geometr|equation|statist/i,
+ ar:[K(ln('ciencia')),K(CON),K(TSS),K(p12('ciencia'))],
+ mu:[QUA,['Terence Tao','https://terrytao.wordpress.com/feed/'],['Jeremy Kun','https://jeremykun.com/feed/'],K(['Scientific American','https://rss.sciam.com/ScientificAmerican-Global'])]}
+];
+const st={cat:'portada',scope:'all',data:{},q:'',shown:{ar:10,mu:10},hsig:'',tsig:'',hi:0,busy:false,last:Date.now(),next:Date.now()+300000,hover:false};
+try{const sc=localStorage.getItem('nb-scope');if(sc)st.scope=sc}catch(e){}
+const tf=(u,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||12000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
+const clean=h=>{try{return (new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return ''}};
+const imgIn=h=>{const m=/<img[^>]+src=["']([^"']+)/i.exec(h||'');return m?m[1]:''};
+const https=u=>u?String(u).replace(/^http:\/\//i,'https://'):'';
+async function viaR2J(u){const r=await tf('https://api.rss2json.com/v1/api.json?count=14&rss_url='+encodeURIComponent(u));const j=await r.json();if(j.status!=='ok')throw 0;
+ return j.items.map(i=>({title:clean(i.title),link:i.link,ts:Date.parse(String(i.pubDate||'').replace(' ','T')+'Z')||0,img:https(i.thumbnail||(i.enclosure&&i.enclosure.link&&/\.(jpe?g|png|webp|gif)/i.test(i.enclosure.link)?i.enclosure.link:'')||imgIn(i.content)||imgIn(i.description)),desc:clean(i.description).slice(0,200)}))}
+async function viaXML(u){const r=await tf('https://api.allorigins.win/raw?url='+encodeURIComponent(u));const t=await r.text();const x=new DOMParser().parseFromString(t,'text/xml');const its=[...x.querySelectorAll('item,entry')].slice(0,14);if(!its.length)throw 0;
+ return its.map(n=>{const g=s=>{const e=n.getElementsByTagName(s)[0];return e?e.textContent:''};const le=n.getElementsByTagName('link')[0];const link=(le&&(le.getAttribute('href')||le.textContent))||'';const d=g('description')||g('summary')||g('content');const enc=g('content:encoded');const mc=n.getElementsByTagName('media:content')[0]||n.getElementsByTagName('media:thumbnail')[0]||n.getElementsByTagName('enclosure')[0];const mu=mc&&mc.getAttribute('url');
+ return {title:clean(g('title')),link:link.trim(),ts:Date.parse(g('pubDate')||g('published')||g('updated')||g('dc:date'))||0,img:https(mu||imgIn(enc)||imgIn(d)),desc:clean(d).slice(0,200)}})}
+const TTL=240000;
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{Object.keys(localStorage).filter(x=>x.indexOf('nb:')===0).forEach(x=>localStorage.removeItem(x))}catch(_){}}};
+async function getFeed(f,force){const k='nb:'+f[1];const c=rd(k);if(c&&!force&&Date.now()-c.t<TTL)return c.items;
+ let items=null;try{items=await viaR2J(f[1])}catch(e){try{items=await viaXML(f[1])}catch(e2){}}
+ if(items)items=items.filter(x=>x.title&&/^https?:/i.test(x.link));
+ if(items&&items.length){wr(k,{t:Date.now(),items});return items}
+ return c?c.items:[]}
+async function pool(tasks,n){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<tasks.length){const t=tasks[i++];try{await t()}catch(e){}}}))}
+const byTs=(a,b)=>b.ts-a.ts;
+function merge(o){const seen=new Set(),out=[];Object.values(o).flat().sort(byTs).forEach(x=>{const k=x.title.toLowerCase().replace(/[^a-z0-9áéíóúñ]/g,'').slice(0,60);if(!seen.has(k)){seen.add(k);out.push(x)}});return out}
+let tm=0;const schedule=()=>{if(tm)return;tm=setTimeout(()=>{tm=0;render()},300)};
+async function load(id,force){const c=CATS.find(x=>x.id===id);const d=st.data[id]=st.data[id]||{ar:[],mu:[]};d.ok=[];d.bad=[];const res={ar:{},mu:{}};const tasks=[];
+ for(const s of ['ar','mu'])for(const f of c[s]){tasks.push(async()=>{let it=await getFeed(f,force);(it.length?d.ok:d.bad).push(f[0]);if(f[2]&&c.kw)it=it.filter(x=>c.kw.test(x.title+' '+x.desc));res[s][f[1]]=it.map(x=>({...x,src:f[0],sc:s}));d[s]=merge(res[s]);if(st.cat===id)schedule()})}
+ await pool(tasks,5);d.t=Date.now()}
+const ago=ts=>{if(!ts)return '';const m=Math.round((Date.now()-ts)/60000);if(m<1)return 'ahora';if(m<60)return 'hace '+m+' min';if(m<1440)return 'hace '+Math.round(m/60)+' h';return new Date(ts).toLocaleDateString('es-AR',{day:'numeric',month:'short'})};
+const hue=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;return h};
+const media=x=>'<div class="ph" style="--h:'+hue(x.src)+'"></div><div class="ps">'+esc(x.src)+'</div>'+(x.img?'<img loading="lazy" referrerpolicy="no-referrer" src="'+esc(x.img)+'" alt="" onerror="this.remove()">':'');
+const meta=(x,tag)=>'<div class="meta">'+(tag?'<span class="'+(x.sc==='ar'?'tagAR':'tagMU')+'">'+(x.sc==='ar'?'Argentina':'Mundo')+'</span>':'')+'<span>'+esc(x.src)+'</span>'+(x.ts?'<span>·</span><span>'+ago(x.ts)+'</span>':'')+(x.ts&&Date.now()-x.ts<2700000?'<span class="nw">NUEVO</span>':'')+'</div>';
+function card(x,big){return '<a class="cd'+(big?' big':'')+'" href="'+esc(x.link)+'" target="_blank" rel="noopener"><div class="iw">'+media(x)+'</div><div class="cb">'+meta(x)+'<b>'+esc(x.title)+'</b>'+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+'</div></a>'}
+function diverse(a,n,cap){const out=[],cnt={},rest=[];for(const x of a){if(out.length>=n)break;if((cnt[x.src]||0)<cap){out.push(x);cnt[x.src]=(cnt[x.src]||0)+1}else rest.push(x)}for(const x of rest){if(out.length>=n)break;out.push(x)}return out.sort(byTs)}
+const sk=n=>Array.from({length:n},()=>'<div class="cd sk2"><div class="iw"></div><div class="cb"><div class="l"></div><div class="l s"></div></div></div>').join('');
+function paintHero(h){const sig=h.map(x=>x.link).join('|');if(sig===st.hsig)return;st.hsig=sig;st.hi=0;const el=$('#hero');
+ if(!h.length){el.innerHTML='<div class="sk" style="position:absolute;inset:0"></div>';return}
+ el.innerHTML=h.map((x,i)=>'<a class="sl'+(i?'':' on')+'" href="'+esc(x.link)+'" target="_blank" rel="noopener">'+media(x)+'<div class="tx">'+meta(x,true)+'<h2>'+esc(x.title)+'</h2>'+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+'</div></a>').join('')+(h.length>1?'<button class="arr" style="left:14px" data-d="-1">&#8249;</button><button class="arr" style="right:14px" data-d="1">&#8250;</button><div class="dots">'+h.map((_,i)=>'<button data-i="'+i+'" class="'+(i?'':'on')+'"></button>').join('')+'</div>':'')}
+function go(i){const s=document.querySelectorAll('#hero .sl');if(!s.length)return;st.hi=(i+s.length)%s.length;s.forEach((e,k)=>e.classList.toggle('on',k===st.hi));document.querySelectorAll('#hero .dots button').forEach((e,k)=>e.classList.toggle('on',k===st.hi))}
+function paintTicker(ar,mu){const items=[];const a=ar.slice(0,12),m=mu.slice(0,8);const n=Math.max(a.length,m.length);for(let i=0;i<n;i++){if(a[i])items.push(a[i]);if(m[i])items.push(m[i])}
+ const sig=items.map(x=>x.link).join('|');if(sig===st.tsig)return;st.tsig=sig;if(!items.length){$('#tt').innerHTML='<a>Cargando titulares…</a>';return}
+ const h=items.map(x=>'<a href="'+esc(x.link)+'" target="_blank" rel="noopener"><i>'+esc(x.src)+'</i>'+esc(x.title)+'</a>').join('');$('#tt').style.animationDuration=Math.max(80,items.length*7)+'s';$('#tt').innerHTML=h+h}
+function secHtml(key,title,items,hs,loading){const n=st.shown[key];const pool=items.filter(x=>!hs.has(x));const list=diverse(pool,n,Math.max(3,Math.ceil(n/3)));
+ let body;if(!list.length)body=loading?'<div class="grid">'+sk(6)+'</div>':'<div class="empty">No hay notas recientes sobre este tema en esta sección. Puede que las fuentes no hayan respondido.</div>';
+ else body='<div class="grid">'+list.map((x,i)=>card(x,i===0&&x.img)).join('')+'</div>'+(pool.length>list.length?'<button class="more" data-more="'+key+'">Ver más notas</button>':'');
+ return '<div class="sh"><h2>'+title+'</h2><span>'+items.length+' notas</span></div>'+body}
+function render(){const c=CATS.find(x=>x.id===st.cat);const d=st.data[c.id]||{ar:[],mu:[]};const loading=!d.t;const q=st.q.toLowerCase();
+ const fl=a=>q?a.filter(x=>(x.title+' '+x.desc).toLowerCase().indexOf(q)>=0):a;const ar=fl(d.ar),mu=fl(d.mu);
+ const pi=(a,n)=>a.filter(x=>x.img).slice(0,n);let hero;
+ if(st.scope==='ar')hero=pi(ar,5);else if(st.scope==='mu')hero=pi(mu,5);else hero=[...pi(ar,3),...pi(mu,2)];
+ const pool=st.scope==='ar'?ar:st.scope==='mu'?mu:[...ar,...mu];
+ if(hero.length<5){hero=hero.concat(pool.filter(x=>x.img&&hero.indexOf(x)<0).slice(0,5-hero.length))}
+ if(!hero.length)hero=pool.slice(0,3);
+ const hs=new Set(hero);paintHero(hero);
+ const latest=pool.filter(x=>!hs.has(x)).sort(byTs).slice(0,7);
+ $('#side').innerHTML='<h3>Lo último</h3>'+(latest.length?latest.map(x=>'<a class="li" href="'+esc(x.link)+'" target="_blank" rel="noopener"><div class="th">'+media(x)+'</div><div><b>'+esc(x.title)+'</b>'+meta(x,true)+'</div></a>').join(''):'<div class="empty" style="margin:8px 0 14px">Cargando…</div>');
+ let v='';if(st.scope!=='mu')v+=secHtml('ar','Argentina',ar,hs,loading);if(st.scope!=='ar')v+=secHtml('mu','Mundo',mu,hs,loading);
+ $('#views').innerHTML=v;paintTicker(d.ar,d.mu);
+ document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===st.scope));
+ const tot=(d.ok||[]).length+(d.bad||[]).length;
+ $('#fs').innerHTML=d.t?'Se actualiza solo cada 5 minutos. Fuentes que respondieron: '+(d.ok||[]).length+' de '+tot+(d.bad&&d.bad.length?' · sin respuesta: '+esc(d.bad.join(', ')):'')+'.':'Cargando fuentes…';
+ if(d.t)$('#lu').textContent='Actualizado '+new Date(d.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}
+function setCat(id){st.cat=id;st.shown={ar:10,mu:10};st.hsig='';st.q='';$('#q').value='';const c=CATS.find(x=>x.id===id);$('#ct').textContent=c.n;$('#cs').textContent=c.t;document.title=c.n+' | Cultura hoy';
+ document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.id===id;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
+ window.scrollTo({top:0});render();st.busy=true;load(id,false).then(()=>{st.busy=false;st.next=Date.now()+300000;render()})}
+async function refresh(){if(st.busy)return;st.busy=true;await load(st.cat,true);st.busy=false;st.next=Date.now()+300000;render()}
+$('#nav').innerHTML=CATS.map(c=>'<button data-id="'+c.id+'">'+c.e+' '+c.n+'</button>').join('');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.scope=b.dataset.s;try{localStorage.setItem('nb-scope',st.scope)}catch(_){}st.hsig='';render()});
+$('#hero').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)go(st.hi+(+b.dataset.d));else if(b.dataset.i)go(+b.dataset.i)});
+$('#hero').addEventListener('mouseenter',()=>st.hover=true);$('#hero').addEventListener('mouseleave',()=>st.hover=false);
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(b){st.shown[b.dataset.more]+=9;render()}});
+$('#rf').addEventListener('click',refresh);
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim();st.hsig='';render()},200)});
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='INPUT')return;if(e.key==='/'){e.preventDefault();$('#q').focus();return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=CATS.findIndex(c=>c.id===st.cat);const j=(i+(e.key==='ArrowRight'?1:-1)+CATS.length)%CATS.length;location.hash=CATS[j].id}});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(CATS.some(c=>c.id===id)&&id!==st.cat)setCat(id)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=st.next)refresh()});
+setInterval(()=>{const now=Date.now();const left=Math.max(0,Math.round((st.next-now)/1000));$('#nx').textContent=st.busy?'actualizando…':'próxima en '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#pg').style.width=Math.min(100,100-left/3)+'%';if(now>=st.next&&!st.busy&&!document.hidden)refresh()},1000);
+setInterval(()=>{if(!st.hover)go(st.hi+1)},7000);
+const id0=location.hash.slice(1);setCat(CATS.some(c=>c.id===id0)?id0:'portada');
 })();
 </script></body></html>
-
